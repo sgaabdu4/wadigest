@@ -25,11 +25,11 @@ jobs:
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with: { go-version: '1.27.x', cache: false }
       - name: Windows C compiler
         if: matrix.goos == 'windows'
-        uses: msys2/setup-msys2@v2.33.0
+        uses: msys2/setup-msys2@v2.35.0
         with: { msystem: UCRT64, install: mingw-w64-ucrt-x86_64-gcc, path-type: inherit }
       - name: Build
         run: |
@@ -48,7 +48,7 @@ jobs:
         with: { path: out, merge-multiple: true }
       - name: Checksums
         run: cd out && sha256sum *.tar.gz > checksums.txt && cat checksums.txt
-      - uses: softprops/action-gh-release@v3.0.3
+      - uses: softprops/action-gh-release@v3.1.0
         with:
           tag_name: wacli-fork-v0.22.0
           name: wacli fork v0.22.0 (adds messages pin)
